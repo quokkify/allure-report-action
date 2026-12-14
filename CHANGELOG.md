@@ -2,14 +2,27 @@
 
 ## [0.5.6](https://github.com/quokkify/allure-report-action/compare/v0.5.5...v0.5.6) (2026-12-14)
 
+<!-- project-toolkit:release-notes v2 -->
+**At a glance:** 12 internal
 
-### 📦 Dependencies
+<details><summary>Internal changes (12 PRs)</summary>
 
-* **github-actions:** update quokkify/gh-pages-subdir-action action to v0.1.3 ([#207](https://github.com/quokkify/allure-report-action/issues/207)) ([c4a1515](https://github.com/quokkify/allure-report-action/commit/c4a151527375b882ec6fb924e63ec6423cc12224))
-* **npm:** update @types/node to v24.19.4 ([#209](https://github.com/quokkify/allure-report-action/issues/209)) ([839286a](https://github.com/quokkify/allure-report-action/commit/839286a4fa53d371aa4cc968b3672939287b2c8c))
-* **npm:** update prettier to v3.10.2 ([#211](https://github.com/quokkify/allure-report-action/issues/211)) ([2fdd1ba](https://github.com/quokkify/allure-report-action/commit/2fdd1ba7c30dfc165947cf4da6c3b096df399221))
-* **npm:** update typescript-eslint monorepo to v8.74.0 ([#206](https://github.com/quokkify/allure-report-action/issues/206)) ([bfadaa3](https://github.com/quokkify/allure-report-action/commit/bfadaa3dabcbc475a8915e093a323ae3d049202f))
-* **npm:** update vitest to v5.1.1 ([#202](https://github.com/quokkify/allure-report-action/issues/202)) ([bbd284a](https://github.com/quokkify/allure-report-action/commit/bbd284a98e6565c64e887e4252a9631fafe514a4))
+**Dependencies**
+
+- @types/node 24.19.2 → 24.19.4 ([#209](https://github.com/quokkify/allure-report-action/pull/209))
+- @typescript-eslint/eslint-plugin, @typescript-eslint/parser 8.73.0 → 8.74.0 ([#206](https://github.com/quokkify/allure-report-action/pull/206))
+- prettier 3.10.1 → 3.10.2 ([#211](https://github.com/quokkify/allure-report-action/pull/211))
+- quokkify/gh-pages-subdir-action v0.1.2 → v0.1.3 ([#207](https://github.com/quokkify/allure-report-action/pull/207))
+- typescript-eslint 8.73.0 → 8.74.0 ([#206](https://github.com/quokkify/allure-report-action/pull/206))
+- vitest 5.1.0 → 5.1.1 ([#202](https://github.com/quokkify/allure-report-action/pull/202))
+
+**Maintenance**
+
+- **renovate:** adopt the supply-chain hardening and stack grouping presets ([#201](https://github.com/quokkify/allure-report-action/pull/201))
+- **template:** update shared project template ([#203](https://github.com/quokkify/allure-report-action/pull/203), [#208](https://github.com/quokkify/allure-report-action/pull/208), [#214](https://github.com/quokkify/allure-report-action/pull/214)–[#216](https://github.com/quokkify/allure-report-action/pull/216))
+- **workflows:** run the CI workflow on pushes to dev as well as main ([#210](https://github.com/quokkify/allure-report-action/pull/210))
+
+</details>
 
 ## [0.5.5](https://github.com/quokkify/allure-report-action/compare/v0.5.4...v0.5.5) (2026-11-21)
 
