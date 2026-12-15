@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.5.6](https://github.com/quokkify/allure-report-action/compare/v0.5.5...v0.5.6) (2026-12-15)
+
+<!-- project-toolkit:release-notes v2 source=923426200dc1f5e0db4876b4d6ba28d638780e90 -->
+**At a glance:** 13 internal
+
+<details><summary>Internal changes (13 PRs)</summary>
+
+**Dependencies**
+
+- @types/node 24.19.2 → 24.19.4 ([#209](https://github.com/quokkify/allure-report-action/pull/209))
+- @typescript-eslint/eslint-plugin, @typescript-eslint/parser 8.73.0 → 8.74.0 ([#206](https://github.com/quokkify/allure-report-action/pull/206))
+- prettier 3.10.1 → 3.10.2 ([#211](https://github.com/quokkify/allure-report-action/pull/211))
+- quokkify/gh-pages-subdir-action v0.1.2 → v0.1.3 ([#207](https://github.com/quokkify/allure-report-action/pull/207))
+- typescript-eslint 8.73.0 → 8.74.0 ([#206](https://github.com/quokkify/allure-report-action/pull/206))
+- vitest 5.1.0 → 5.1.1 ([#202](https://github.com/quokkify/allure-report-action/pull/202))
+
+**Maintenance**
+
+- **release:** switch to the dev → main release flow ([#217](https://github.com/quokkify/allure-report-action/pull/217))
+- **renovate:** adopt the supply-chain hardening and stack grouping presets ([#201](https://github.com/quokkify/allure-report-action/pull/201))
+- **template:** update shared project template ([#203](https://github.com/quokkify/allure-report-action/pull/203), [#208](https://github.com/quokkify/allure-report-action/pull/208), [#214](https://github.com/quokkify/allure-report-action/pull/214)–[#216](https://github.com/quokkify/allure-report-action/pull/216))
+- **workflows:** run the CI workflow on pushes to dev as well as main ([#210](https://github.com/quokkify/allure-report-action/pull/210))
+
+</details>
+
 ## [0.5.5](https://github.com/quokkify/allure-report-action/compare/v0.5.4...v0.5.5) (2026-11-21)
 
 <!-- project-toolkit:release-notes v2 -->
