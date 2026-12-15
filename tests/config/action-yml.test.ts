@@ -60,11 +60,20 @@ describe('Action.yml Metadata', () => {
     expect(publisherWorkflow).toContain('pull-requests: write');
     expect(publisherWorkflow).toContain('github.event.workflow_run.head_sha');
     expect(publisherWorkflow).toContain('Expected exactly one open PR');
+    expect(publisherWorkflow).toContain('Unexpected PR base branch');
     expect(publisherWorkflow).toContain('Stale workflow run head SHA');
     expect(publisherWorkflow).toContain('concurrency:');
     expect(publisherWorkflow).toContain('cancel-in-progress: true');
     expect(publisherWorkflow).toContain('sanitize-results');
     expect(publisherWorkflow).toContain('artifacts/sanitized-allure-results');
+  });
+
+  it('accepts pull requests into the default branch and the release branch only', () => {
+    expect(publisherWorkflow).toContain('RELEASE_BRANCH: main');
+    expect(publisherWorkflow).toContain(
+      '[[ "$base" == "$DEFAULT_BRANCH" || "$base" == "$RELEASE_BRANCH" ]]'
+    );
+    expect(publisherWorkflow).not.toContain('base=${DEFAULT_BRANCH}');
   });
 
   it('uploads all pyramid outputs with the configured artifact contract', () => {
