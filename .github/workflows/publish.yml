@@ -31,6 +31,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          RELEASE_BRANCH: main
           RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           RUN_HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
@@ -38,11 +39,13 @@ jobs:
         run: |
           set -euo pipefail
           owner="${REPOSITORY%%/*}"
-          pulls="$(gh api --paginate "/repos/${REPOSITORY}/pulls?state=open&base=${DEFAULT_BRANCH}&head=${owner}:${RUN_HEAD_REF}")"
+          pulls="$(gh api --paginate "/repos/${REPOSITORY}/pulls?state=open&head=${owner}:${RUN_HEAD_REF}")"
           count="$(jq 'length' <<<"$pulls")"
           [[ "$count" == 1 ]] || { echo "Expected exactly one open PR, found $count" >&2; exit 1; }
           pr="$(jq '.[0]' <<<"$pulls")"
-          [[ "$(jq -r .base.ref <<<"$pr")" == "$DEFAULT_BRANCH" ]] || { echo 'Unexpected PR base branch' >&2; exit 1; }
+          # Work lands on the default branch; a release pull request targets the release branch.
+          base="$(jq -r .base.ref <<<"$pr")"
+          [[ "$base" == "$DEFAULT_BRANCH" || "$base" == "$RELEASE_BRANCH" ]] || { echo "Unexpected PR base branch: $base" >&2; exit 1; }
           [[ "$(jq -r .head.repo.full_name <<<"$pr")" == "$REPOSITORY" ]] || { echo 'Unexpected PR head repository' >&2; exit 1; }
           [[ "$(jq -r .head.ref <<<"$pr")" == "$RUN_HEAD_REF" ]] || { echo 'Unexpected PR head ref' >&2; exit 1; }
           [[ "$(jq -r .head.sha <<<"$pr")" == "$RUN_HEAD_SHA" ]] || { echo 'Stale workflow run head SHA' >&2; exit 1; }
